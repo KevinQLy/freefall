@@ -57,6 +57,9 @@ public enum KeyCheck {
                          headers: { ["x-goog-api-key": $0] })
         case "OpenRouter": return Route(vendor: "openrouter", base: "https://openrouter.ai/api/v1", path: "/key", headers: bearer)
         case "DeepSeek": return Route(vendor: "deepseek", base: "https://api.deepseek.com", path: "/models", headers: bearer)
+        case "OpenCode Go":
+            return Route(vendor: "opencode-go", base: "https://opencode.ai/inference/go/v1", path: "/models",
+                         headers: { ["Authorization": "Bearer \($0)", "x-opencode-session": "freefall-key-check"] })
         default: return nil
         }
     }
